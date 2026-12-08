@@ -129,17 +129,17 @@ if iniciativa_hero <= iniciativa_monster:
         if forte_hero == "S" or forte_hero == "N":
             print("Infromação salva")
         else:
-            forte_hero = "S"
+            forte_hero = "N"
             print("Valor inválido, monstro considerado forte!")
 
         #VALIDAÇÃO COM MODIFICADORES
         if forte_hero == "S":
-            dano_monster = ataque_hero * bonus_hero
-            print(f"Tipo do dano (com bônus): {type(dano_monster)}")
+            dano_no_monster = ataque_hero * bonus_hero
+            print(f"Tipo do dano (com bônus): {type(dano_no_monster)}")
         else:
-            dano_monster = ataque_hero
-        vida_monster -= dano_monster
-        print(f"Dano causado: {dano_monster} | Vida do monstro: {vida_monster}\n")
+            dano_no_monster = ataque_hero
+        vida_monster -= dano_no_monster
+        print(f"Dano causado: {dano_no_monster} | Vida do monstro: {vida_monster}\n")
 else:
     print("A batalha está começando!")
     monstro_atacou = True
@@ -175,12 +175,12 @@ else:
 
             #VALIDAÇÃO COM MODIFICADORES
             if forte_hero == "S":
-                dano_monster = ataque_hero * bonus_hero
-                print(f"Tipo do dano (com bônus): {type(dano_monster)}")
+                dano_no_monster = ataque_hero * bonus_hero
+                print(f"Tipo do dano (com bônus): {type(dano_no_monster)}")
             else:
-                dano_monster = ataque_hero
-            vida_monster -= dano_monster
-            print(f"Dano causado: {dano_monster} | Vida do monstro: {vida_monster}\n")
+                dano_no_monster = ataque_hero
+            vida_monster -= dano_no_monster
+            print(f"Dano causado: {dano_no_monster} | Vida do monstro: {vida_monster}\n")
 print("Missão 5 Verificando se o monstro caiu - O monstro eu não sei, agora eu!")
 #CONFERÊNCIA DO STATUS DO MONSTRO
 if vida_monster <= 0:
@@ -204,7 +204,7 @@ if monster_vivo == False:
     print(f"O monstro foi derrotado, você tem {hero_ouro} em sua conta, sua experiência é {hero_xp} xp e agora a porta está aberta!!!")
 elif monstro_atacou == False and hero_vivo == True:
     vida_hero -= ataque_monster
-    print(f"O monstro revida mais um ataque! Vida atual do herói {vida_hero}!")
+    print(f"O monstro ataca! Vida atual do herói {vida_hero}!")
     if vida_hero <= 0:
         hero_vivo = False
     else:
